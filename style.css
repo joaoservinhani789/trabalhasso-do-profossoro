@@ -1,0 +1,167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+header {
+  background-color: #111;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid #e50914;
+}
+
+header h1 {
+  color: #f5c518;
+  margin-bottom: 10px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+  position: relative;
+}
+
+nav a::before {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 5px;
+  width: 100%;
+  background: #f5c518;
+  transform: scaleX(0);
+  transition: transform 0.25s linear;
+}
+
+nav a:hover::before {
+  transform: scaleX(1);
+}
+
+nav a:hover {
+  color: #f5c518;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+}
+
+.card {
+  background-color: #2a2a2a;
+  border-radius: 10px;
+  overflow: visible;
+  width: 220px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card img {
+  width: 220px;
+  height: 330px;
+  object-fit: cover;
+}
+
+.card h2 {
+  padding: 12px;
+  font-size: 16px;
+  color: #f5c518;
+}
+
+/* SINOPSE - aparece ao passar o mouse */
+.sinopse {
+  display: block;
+  padding: 10px;
+  font-size: 13px;
+  color: #cccccc;
+}
+
+.card:hover .sinopse {
+  display: block;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  background-color: #111;
+  border-top: 3px solid #e50914;
+  text-align: center;
+  padding: 20px;
+  color: #888888;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 5px 0;
+}.favoritar {
+  margin: 10px;
+  padding: 8px 16px;
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.favoritar:hover {
+  background-color: #f5c518;
+  color: #1a1a1a;
+}
+
+.favoritar.favoritado {
+  background-color: #f5c518;
+  color: #1a1a1a;
+}.pipoca {
+  position: fixed;
+  bottom: -50px;
+  animation: subir linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(to bottom, #da1c264d, #f5c518, #e50914);
+  z-index: 999;
+}
+
+body::before {
+  left: 0;
+}
+
+body::after {
+  right: 0;
+}
